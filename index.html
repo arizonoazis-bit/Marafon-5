@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 Марафон Фундамент</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#020818;--bg2:#071020;--panel:rgba(5,18,45,0.88);
+  --border:rgba(66,165,245,0.22);--border-h:rgba(66,165,245,0.50);
+  --blue:#1565c0;--blue-b:#0d47a1;--accent:#42a5f5;--light:#90caf9;
+  --gold:#ffd54f;--gold2:#ffb300;--white:#e8f4ff;--dim:rgba(232,244,255,0.55);
+  --ok:#00e676;--err:#ff5252;--glass:rgba(13,71,161,0.12);--glass2:rgba(13,71,161,0.22);--r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Exo 2',sans-serif;background:var(--bg);color:var(--white);min-height:100vh;overflow-x:hidden}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:0}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(66,165,245,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(66,165,245,.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:16px;min-height:100vh}
+header{text-align:center;padding:28px 0 12px}
+.logo{font-family:'Orbitron',monospace;font-size:clamp(18px,5vw,38px);font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,var(--light) 0%,var(--white) 45%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(66,165,245,.45))}50%{filter:drop-shadow(0 0 36px rgba(66,165,245,.9))}}
+.sub{font-size:10px;color:var(--accent);letter-spacing:5px;text-transform:uppercase;margin-top:6px;opacity:.75}
+.hline{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto 0;animation:hpulse 2.2s ease-in-out infinite}
+@keyframes hpulse{0%,100%{opacity:.4;width:130px}50%{opacity:1;width:240px}}
+.netrow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}
+.netbadge{display:inline-flex;align-items:center;gap:6px;font-family:'Orbitron',monospace;font-size:10px;letter-spacing:1px;padding:5px 14px;border-radius:20px;transition:all .3s}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.connecting{background:rgba(255,213,79,.1);border:1px solid var(--gold2);color:var(--gold)}
+.connecting .dot{background:var(--gold);animation:dp 1.2s ease-in-out infinite}
+.online{background:rgba(0,230,118,.1);border:1px solid var(--ok);color:var(--ok)}
+.online .dot{background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink 1.6s ease-in-out infinite}
+.offline{background:rgba(255,82,82,.1);border:1px solid var(--err);color:#ff8a80}
+.offline .dot{background:var(--err)}
+@keyframes dp{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:6px;margin:14px 0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow-x:auto}
+.tbtn{flex:1;padding:10px 4px;border:none;background:transparent;color:var(--dim);font-family:'Exo 2',sans-serif;font-size:clamp(9px,2.2vw,12.5px);font-weight:600;border-radius:10px;cursor:pointer;transition:all .3s;white-space:nowrap}
+.tbtn.on{background:linear-gradient(135deg,var(--blue-b),var(--blue));color:var(--white);box-shadow:0 0 18px rgba(21,101,192,.55)}
+.tbtn:hover:not(.on){background:var(--glass);color:var(--light)}
+.panel{display:none;animation:fadein .35s ease}
+.panel.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-bottom:14px;transition:border-color .3s}
+.card:hover{border-color:var(--border-h)}
+.stitle{font-family:'Orbitron',monospace;font-size:clamp(11px,2.8vw,15px);font-weight:700;letter-spacing:2px;color:var(--light);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.stitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.irow{display:flex;gap:10px;flex-wrap:wrap}
+.inp{flex:1;min-width:180px;background:rgba(7,16,32,.9);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--white);font-family:'Exo 2',sans-serif;font-size:14px;outline:none;transition:border-color .3s,box-shadow .3s}
+.inp::placeholder{color:rgba(144,202,249,.35)}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 14px rgba(66,165,245,.28)}
+.btn{background:linear-gradient(135deg,var(--blue-b),var(--blue));border:1px solid var(--accent);color:var(--white);font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;padding:12px 22px;border-radius:10px;cursor:pointer;transition:all .3s;white-space:nowrap}
+.btn:hover{box-shadow:0 0 22px rgba(21,101,192,.75);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.plist-con{display:flex;flex-direction:column;gap:8px}
+.pitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:var(--glass);border:1px solid var(--border);border-radius:12px;transition:all .3s;flex-wrap:wrap}
+.pitem:hover{border-color:var(--border-h);background:var(--glass2)}
+.pitem.me{border-color:rgba(255,213,79,.4)}
+.pnick{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--light);display:flex;align-items:center;gap:6px;min-width:80px}
+.you{font-family:'Orbitron',monospace;font-size:8px;padding:2px 7px;border-radius:20px;background:rgba(255,213,79,.15);border:1px solid var(--gold2);color:var(--gold);letter-spacing:1px}
+.pmeta{font-size:11px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap}
+.mi{display:flex;flex-direction:column;align-items:center}
+.ml{font-size:9px;color:var(--accent);letter-spacing:1px;text-transform:uppercase}
+.mv{font-weight:600;color:var(--white);margin-top:2px}
+.lbadge{padding:4px 11px;border-radius:20px;font-size:10px;font-weight:600;font-family:'Orbitron',monospace;letter-spacing:1px}
+.lv1{background:rgba(76,175,80,.18);border:1px solid #4caf50;color:#81c784}
+.lv2{background:rgba(66,165,245,.18);border:1px solid #42a5f5;color:#90caf9}
+.lv3{background:rgba(255,193,7,.18);border:1px solid #ffc107;color:#ffd54f}
+.lv4{background:rgba(156,39,176,.18);border:1px solid #9c27b0;color:#ce93d8}
+.days-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.dbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--glass);color:var(--dim);font-family:'Orbitron',monospace;font-size:11px;font-weight:700;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.dbtn.active{background:linear-gradient(135deg,var(--blue-b),var(--blue));border-color:var(--accent);color:#fff;box-shadow:0 0 14px rgba(21,101,192,.55)}
+.dbtn.done{background:rgba(0,230,118,.1);border-color:var(--ok);color:var(--ok)}
+.dbtn.locked{opacity:.32;cursor:not-allowed}
+.dbtn:hover:not(.locked):not(.active){border-color:var(--accent);background:var(--glass2)}
+.task{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--glass);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:all .3s;user-select:none;-webkit-user-select:none}
+.task:hover{border-color:var(--border-h);background:var(--glass2)}
+.task.done{background:rgba(0,230,118,.07);border-color:rgba(0,230,118,.32)}
+.tbox{width:24px;height:24px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .3s;font-size:14px}
+.task.done .tbox{background:var(--ok);border-color:var(--ok)}
+.ttxt{flex:1;font-size:13px;line-height:1.45}
+.task.done .ttxt{text-decoration:line-through;color:var(--dim)}
+.tpts{font-family:'Orbitron',monospace;font-size:10px;color:var(--gold)}
+.day-done{text-align:center;padding:16px;background:rgba(0,230,118,.08);border:1px solid var(--ok);border-radius:12px;margin-top:12px;font-family:'Orbitron',monospace;font-size:13px;color:var(--ok);animation:glowing 2s ease-in-out infinite}
+@keyframes glowing{0%,100%{box-shadow:0 0 10px rgba(0,230,118,.25)}50%{box-shadow:0 0 28px rgba(0,230,118,.6)}}
+.mystats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sbox{background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:13px;text-align:center}
+.sval{font-family:'Orbitron',monospace;font-size:22px;font-weight:700;color:var(--gold)}
+.slbl{font-size:10px;color:var(--accent);letter-spacing:1px;margin-top:3px}
+.usel-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.usel-row label{font-size:11px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.usel{background:rgba(7,16,32,.9);border:1px solid var(--border);border-radius:8px;color:var(--white);padding:8px 12px;font-family:'Exo 2',sans-serif;font-size:13px;outline:none;cursor:pointer;flex:1;min-width:150px;transition:border-color .3s}
+.usel:focus{border-color:var(--accent)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:1px;color:var(--accent);padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid rgba(66,165,245,.07);color:var(--white);font-size:12px}
+tr:hover td{background:var(--glass)}
+.rn{font-family:'Orbitron',monospace;font-size:14px;font-weight:700}
+.r1{color:var(--gold)}.r2{color:#b0bec5}.r3{color:#ff8a65}
+.pbar-wrap{background:rgba(255,255,255,.05);border-radius:20px;height:7px;width:90px;overflow:hidden}
+.pbar{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--light));transition:width 1s ease}
+.lcard{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;margin-bottom:12px;border:1px solid var(--border);background:var(--glass);transition:all .3s;flex-wrap:wrap}
+.lcard.cur{border-color:var(--gold2);background:rgba(255,183,0,.07);box-shadow:0 0 22px rgba(255,183,0,.15)}
+.lic{font-size:34px;flex-shrink:0}
+.linf{flex:1;min-width:150px}
+.lname{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;margin-bottom:4px}
+.lrange{font-size:11px;color:var(--dim);margin-bottom:8px}
+.lbar-w{background:rgba(255,255,255,.05);border-radius:20px;height:7px;overflow:hidden}
+.lbar{height:100%;border-radius:20px;transition:width 1.5s ease}
+.l1b{background:linear-gradient(90deg,#4caf50,#81c784)}
+.l2b{background:linear-gradient(90deg,var(--blue-b),var(--accent))}
+.l3b{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.l4b{background:linear-gradient(90deg,#7b1fa2,#ce93d8)}
+.locked-card{filter:grayscale(1) opacity(.32)}
+.pneed{font-size:11px;color:var(--gold);margin-top:5px}
+.utag{font-family:'Orbitron',monospace;font-size:9px;padding:3px 9px;border-radius:20px;background:rgba(255,213,79,.12);border:1px solid var(--gold2);color:var(--gold);letter-spacing:1px}
+.chat-card{display:flex;flex-direction:column;height:min(540px,65vh)}
+.chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 4px 10px}
+.cmsg{max-width:78%;padding:9px 13px;border-radius:14px;background:var(--glass);border:1px solid var(--border);font-size:13px;align-self:flex-start;line-height:1.4;word-break:break-word}
+.cmsg.mine{align-self:flex-end;background:rgba(21,101,192,.28);border-color:var(--accent)}
+.cnick{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;color:var(--light);margin-bottom:4px;letter-spacing:.5px}
+.cmsg.mine .cnick{color:var(--gold)}
+.ctime{font-size:9px;color:var(--dim);margin-top:5px;text-align:right}
+.cinprow{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--border);margin-top:8px}
+.empty{text-align:center;padding:40px 20px;color:var(--dim);font-size:13px;line-height:1.8}
+.eic{font-size:38px;margin-bottom:10px}
+#toast{position:fixed;bottom:24px;right:16px;background:linear-gradient(135deg,#0d47a1,#1565c0);border:1px solid var(--accent);border-radius:12px;padding:12px 18px;color:#fff;font-family:'Orbitron',monospace;font-size:11px;z-index:9999;transform:translateX(240px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 22px rgba(21,101,192,.55);max-width:280px;line-height:1.4;pointer-events:none}
+#toast.show{transform:translateX(0);opacity:1}
+@media(max-width:480px){
+  .tabs{gap:3px;padding:5px}.tbtn{padding:9px 3px;font-size:9px}
+  .pitem{flex-direction:column;align-items:flex-start}.pmeta{width:100%;justify-content:space-between}
+  .cmsg{max-width:90%}.mystats{gap:7px}.sval{font-size:18px}
+}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="wrap">
+
+<header>
+  <div class="logo">🚀 МАРАФОН ФУНДАМЕНТ</div>
+  <div class="sub">10 дней · Новый Мир · Дисциплина · Рост</div>
+  <div class="hline"></div>
+  <div class="netrow">
+    <div class="netbadge connecting" id="netbadge">
+      <span class="dot"></span><span id="nettext">Подключение...</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tbtn on"  onclick="go('reg',this)">👤 Участники</button>
+  <button class="tbtn"     onclick="go('tasks',this)">✅ Миссии</button>
+  <button class="tbtn"     onclick="go('stat',this)">📊 Рейтинг</button>
+  <button class="tbtn"     onclick="go('lvl',this)">🚀 Уровни</button>
+  <button class="tbtn"     onclick="go('chat',this)">💬 Чат</button>
+</nav>
+
+<div id="tab-reg" class="panel on">
+  <div class="card">
+    <div class="stitle">👤 Регистрация</div>
+    <div class="irow">
+      <input class="inp" id="nick-inp" type="text" placeholder="Введи никнейм..." maxlength="20" autocomplete="off">
+      <button class="btn" id="reg-btn" onclick="doReg()">⚡ ВОЙТИ</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stitle">👥 Участники Марафона</div>
+    <div id="plist"><div class="empty"><div class="eic">🌌</div>Загрузка...</div></div>
+  </div>
+</div>
+
+<div id="tab-tasks" class="panel">
+  <div class="card" id="mystats-card" style="display:none">
+    <div class="mystats">
+      <div class="sbox"><div class="sval" id="s-pts">0</div><div class="slbl">Очки</div></div>
+      <div class="sbox"><div class="sval" id="s-days">0</div><div class="slbl">Дней</div></div>
+      <div class="sbox"><div class="sval" id="s-tasks">0</div><div class="slbl">Задач</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="usel-row">
+      <label>Участник:</label>
+      <select class="usel" id="tasks-sel" onchange="onTaskSel()">
+        <option value="">— выбери —</option>
+      </select>
+    </div>
+    <div class="days-row" id="days-row"></div>
+    <div id="tasks-con"><div class="empty"><div class="eic">🛸</div>Выбери участника</div></div>
+  </div>
+</div>
+
+<div id="tab-stat" class="panel">
+  <div class="card">
+    <div class="stitle">📊 Таблица Рейтинга</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Участник</th><th>Задачи</th><th>Очки</th><th>Дней</th><th style="min-width:100px">Прогресс</th></tr></thead>
+        <tbody id="tbl-body"></tbody>
+      </table>
+      <div id="tbl-empty" class="empty" style="display:none"><div class="eic">📡</div>Пока нет данных</div>
+    </div>
+  </div>
+</div>
+
+<div id="tab-lvl" class="panel">
+  <div class="card">
+    <div class="usel-row">
+      <label>Участник:</label>
+      <select class="usel" id="lvl-sel" onchange="renderLvl()">
+        <option value="">— выбери —</option>
+      </select>
+    </div>
+    <div id="lvl-con"></div>
+  </div>
+</div>
+
+<div id="tab-chat" class="panel">
+  <div class="card chat-card">
+    <div class="stitle">💬 Общий Чат</div>
+    <div class="chat-msgs" id="chat-msgs">
+      <div class="empty"><div class="eic">💬</div>Пока тихо. Начни разговор!</div>
+    </div>
+    <div class="cinprow">
+      <input class="inp" id="chat-inp" placeholder="Сообщение..." maxlength="300" style="font-size:13px;padding:11px 14px">
+      <button class="btn" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<div id="toast"></div>
+
+<script>
+// ══ JSONBIN.IO — настроено ══
+const BIN_ID  = '6a3607dada38895dfee118c5';
+const API_KEY = '$2a$10$bemdI67SY3AqspnWyfdjS.RyMNgGqtrim7k3rPgqaW15Le2a6GlLm';
+const BIN_URL = 'https://api.jsonbin.io/v3/b/' + BIN_ID;
+const POLL_MS = 3000; // частота опроса сервера
+
+const LEVELS = [
+  {id:1,name:'Новичок',  icon:'🌱',min:0,  max:99,  bar:'l1b'},
+  {id:2,name:'Искатель', icon:'⚡',min:100,max:249, bar:'l2b'},
+  {id:3,name:'Творец',   icon:'🔥',min:250,max:499, bar:'l3b'},
+  {id:4,name:'Архитект', icon:'👑',min:500,max:9999,bar:'l4b'},
+];
+
+const TASKS = {
+  1:['Утреннее намерение (5 мин медитация или запись цели)','30 мин физической активности','Прочитать 10 страниц книги по саморазвитию','Написать 3 благодарности за день','Отбой до 23:00'],
+  2:['Холодный душ (мин. 30 сек)','1 час без телефона (блок осознанности)','Приготовить здоровую еду самостоятельно','Сделать что-то, чего давно откладывал','Журнал: что узнал сегодня нового?'],
+  3:['Пробуждение до 7:00','Тренировка или прогулка 45 мин','Изучить новый навык (30 мин)','Поддержать другого участника марафона','Планирование следующего дня перед сном'],
+  4:['Дыхательные практики (10 мин)','Без социальных сетей до обеда','2 л воды в течение дня','Позвонить/написать важному человеку','Финансовый учёт: записать расходы'],
+  5:['Утренняя зарядка до завтрака','Час глубокой работы без отвлечений','Приготовить план на неделю','Прочитать вдохновляющую статью','Творческое занятие (рисунок, музыка, письмо)'],
+  6:['Медитация 10 мин','Убраться в одном пространстве','Изучить что-то о финансах','Отказаться от одной вредной привычки на день','Добрый поступок для кого-то'],
+  7:['Рефлексия 6 дней марафона (30 мин)','Спортивная активность на улице','Без сахара весь день','Написать письмо себе в будущее','Поделиться прогрессом с командой'],
+  8:['Подъём без будильника (по ощущениям)','Йога или растяжка 20 мин','Час без интернета — только живое общение','Новый рецепт здорового блюда','Список целей на следующий месяц'],
+  9:['Утренний ритуал по полной программе','Интенсивная тренировка 60 мин','Обучение: онлайн-курс или лекция','Помочь кому-то решить проблему','Вечерняя благодарность + итоги дня'],
+  10:['Финальная медитация марафона','Celebrate движение тела — любая активность','Написать отчёт об изменениях за 10 дней','Поставить цели на следующие 30 дней','Поздравить всех участников марафона!'],
+};
+
+let myUid  = localStorage.getItem('mf_uid') || genUid();
+let myNick = localStorage.getItem('mf_nick') || '';
+let parts  = {};
+let chats  = [];
+let curTab = 'reg';
+let curDay = 1;
+let curUser= myNick;
+let netOk  = false;
+let pollTimer = null;
+let saveQueue = Promise.resolve(); // очередь записи, чтобы не было гонок
+
+if (!localStorage.getItem('mf_uid')) localStorage.setItem('mf_uid', myUid);
+
+function genUid(){ return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+
+/* ══ JSONBIN: чтение/запись ══ */
+async function binRead() {
+  const res = await fetch(BIN_URL + '/latest', {
+    headers: { 'X-Master-Key': API_KEY }
+  });
+  if (!res.ok) throw new Error('HTTP '+res.status);
+  const json = await res.json();
+  return json.record || {};
+}
+
+async function binWrite(data) {
+  const res = await fetch(BIN_URL, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error('HTTP '+res.status);
+  return res.json();
+}
+
+// Последовательная запись — не даёт двум сохранениям наложиться друг на друга
+function queueSave(mutator) {
+  saveQueue = saveQueue.then(async () => {
+    try {
+      const fresh = await binRead();
+      const data = normalizeData(fresh);
+      mutator(data);
+      await binWrite(data);
+      applyData(data);
+    } catch(e) {
+      console.error('save error', e);
+      toast('❌ Ошибка сохранения');
+    }
+  });
+  return saveQueue;
+}
+
+function normalizeData(d) {
+  if (!d || typeof d !== 'object') d = {};
+  if (!d.participants || typeof d.participants !== 'object') d.participants = {};
+  if (!Array.isArray(d.chat)) d.chat = [];
+  return d;
+}
+
+function applyData(d) {
+  parts = {};
+  Object.keys(d.participants).forEach(uid => {
+    const p = d.participants[uid];
+    if (!p || !p.nick) return;
+    let days = {};
+    try { days = typeof p.days==='object' ? p.days : JSON.parse(p.daysData||'{}'); } catch(e){}
+    parts[uid] = { uid, nick:p.nick, points:p.points||0, registered:p.registered||Date.now(), days };
+  });
+  chats = (d.chat||[]).slice(-200);
+  const cnt = Object.values(parts).filter(p=>p&&p.nick).length;
+  setNet('online', cnt+' участн.');
+  renderAll();
+  if (curTab==='chat') renderChat();
+}
+
+async function initDB() {
+  try {
+    const data = normalizeData(await binRead());
+    netOk = true;
+    applyData(data);
+    startPolling();
+  } catch(e) {
+    console.error(e);
+    setNet('offline');
+    toast('❌ Нет соединения с базой. Проверь Bin ID и ключ.');
+  }
+}
+
+function startPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    try {
+      const data = normalizeData(await binRead());
+      applyData(data);
+      if (!netOk) { netOk = true; }
+    } catch(e) {
+      console.error('poll error', e);
+      setNet('offline');
+    }
+  }, POLL_MS);
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtDate(ts){return new Date(ts).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'2-digit'});}
+function fmtTime(ts){return new Date(ts).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
+function pStats(p){let tasks=0,days=0,d=p.days||{};for(let i=1;i<=10;i++){let dd=d[i]||{},cnt=0;for(let k in dd){if(dd[k])cnt++;}tasks+=cnt;if(cnt===5)days++;}return{tasks,days};}
+function unlockedDay(p){let d=p.days||{};for(let i=1;i<=10;i++){let dd=d[i]||{},cnt=0;for(let k in dd){if(dd[k])cnt++;}if(cnt<5)return i;}return 11;}
+function getLevel(pts){for(let i=LEVELS.length-1;i>=0;i--)if(pts>=LEVELS[i].min)return LEVELS[i];return LEVELS[0];}
+function getP(nick){return Object.values(parts).find(p=>p&&p.nick===nick)||null;}
+function getUid(nick){for(let u in parts){if(parts[u]&&parts[u].nick===nick)return u;}return null;}
+
+let _tt;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2800);}
+
+function setNet(mode,extra){
+  const b=document.getElementById('netbadge'),t=document.getElementById('nettext');
+  b.className='netbadge '+mode;
+  if(mode==='online')t.textContent='🟢 Онлайн'+(extra?' · '+extra:'');
+  else if(mode==='offline')t.textContent='🔴 Нет соединения';
+  else t.textContent='🔄 Подключение...';
+}
+
+function go(name,btn){
+  curTab=name;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+name).classList.add('on');
+  btn.classList.add('on');
+  if(name==='tasks'){fillSel('tasks-sel');refreshTasks();}
+  if(name==='stat')renderStat();
+  if(name==='lvl'){fillSel('lvl-sel');renderLvl();}
+  if(name==='chat'){renderChat();setTimeout(()=>{const c=document.getElementById('chat-msgs');c.scrollTop=c.scrollHeight;},50);}
+}
+
+function fillSel(id){
+  const sel=document.getElementById(id),cur=sel.value||myNick;
+  sel.innerHTML='<option value="">— выбери участника —</option>';
+  Object.values(parts).filter(p=>p&&p.nick).sort((a,b)=>(b.points||0)-(a.points||0)).forEach(p=>{
+    const o=document.createElement('option');
+    o.value=p.nick;o.textContent=p.nick+(p.nick===myNick?' (вы)':'');
+    if(p.nick===cur)o.selected=true;sel.appendChild(o);
+  });
+  if(id==='tasks-sel')curUser=sel.value;
+}
+
+function renderAll(){
+  renderParts();
+  if(curTab==='tasks'){fillSel('tasks-sel');refreshTasks();}
+  if(curTab==='stat')renderStat();
+  if(curTab==='lvl'){fillSel('lvl-sel');renderLvl();}
+}
+
+async function doReg(){
+  const inp=document.getElementById('nick-inp'),nick=inp.value.trim();
+  if(!nick){toast('⚠️ Введи никнейм!');return;}
+  if(nick.length>20){toast('⚠️ Максимум 20 символов');return;}
+  if(!netOk){toast('❌ Нет соединения');return;}
+  const taken=Object.values(parts).some(p=>p&&p.nick.toLowerCase()===nick.toLowerCase()&&p.uid!==myUid);
+  if(taken){toast('⚠️ Никнейм занят!');return;}
+  const btn=document.getElementById('reg-btn');btn.disabled=true;
+  try{
+    await queueSave(data => {
+      data.participants[myUid] = { nick, points:0, registered:Date.now(), days:{} };
+    });
+    myNick=nick;localStorage.setItem('mf_nick',nick);curUser=nick;
+    inp.value='';toast('🚀 '+nick+' вошёл в марафон!');
+  }catch(e){toast('❌ Ошибка: '+e.message);}
+  btn.disabled=false;
+}
+document.getElementById('nick-inp').addEventListener('keydown',e=>{if(e.key==='Enter')doReg();});
+
+function renderParts(){
+  const el=document.getElementById('plist');
+  const list=Object.values(parts).filter(p=>p&&p.nick);
+  if(!list.length){el.innerHTML='<div class="empty"><div class="eic">🌌</div>Пока нет участников. Стань первым!</div>';return;}
+  list.sort((a,b)=>(b.points||0)-(a.points||0));
+  el.innerHTML='<div class="plist-con">'+list.map(p=>{
+    const lv=getLevel(p.points||0),s=pStats(p),me=p.nick===myNick;
+    return `<div class="pitem${me?' me':''}">
+      <div class="pnick">${esc(p.nick)}${me?'<span class="you">ВЫ</span>':''}</div>
+      <div class="pmeta">
+        <div class="mi"><span class="ml">Дата</span><span class="mv">${fmtDate(p.registered)}</span></div>
+        <div class="mi"><span class="ml">Задачи</span><span class="mv">${s.tasks}</span></div>
+        <div class="mi"><span class="ml">Очки</span><span class="mv">${p.points||0}</span></div>
+      </div>
+      <div class="lbadge lv${lv.id}">${lv.icon} ${lv.name}</div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+function onTaskSel(){curUser=document.getElementById('tasks-sel').value;curDay=1;refreshTasks();}
+
+function refreshTasks(){
+  const banner=document.getElementById('mystats-card'),p=getP(curUser);
+  if(!p){
+    banner.style.display='none';
+    document.getElementById('tasks-con').innerHTML='<div class="empty"><div class="eic">🛸</div>Выбери участника</div>';
+    document.getElementById('days-row').innerHTML='';return;
+  }
+  banner.style.display='block';
+  const s=pStats(p);
+  document.getElementById('s-pts').textContent=p.points||0;
+  document.getElementById('s-days').textContent=s.days;
+  document.getElementById('s-tasks').textContent=s.tasks;
+  const ul=unlockedDay(p);
+  if(curDay>ul)curDay=Math.min(ul,10);
+  if(curDay<1)curDay=1;
+  renderDays(p,ul);renderTasks(p);
+}
+
+function renderDays(p,ul){
+  let h='';
+  for(let d=1;d<=10;d++){
+    const dd=p&&p.days&&p.days[d]?p.days[d]:{};let cnt=0;for(const k in dd){if(dd[k])cnt++;}
+    const done=cnt===5,locked=d>ul,active=d===curDay;
+    const cls='dbtn'+(done?' done':locked?' locked':active?' active':'');
+    h+=`<button class="${cls}" onclick="selDay(${d})">${d}</button>`;
+  }
+  document.getElementById('days-row').innerHTML=h;
+}
+
+function selDay(d){
+  const p=getP(curUser),ul=p?unlockedDay(p):1;
+  if(d>ul){toast('🔒 Сначала заверши день '+(d-1)+'!');return;}
+  curDay=d;refreshTasks();
+}
+
+function renderTasks(p){
+  const tasks=TASKS[curDay]||[],dd=(p.days&&p.days[curDay])?p.days[curDay]:{};
+  const allDone=tasks.length>0&&tasks.every((_,i)=>!!dd[i]);
+  let h=`<div class="stitle">📋 День ${curDay} — Миссии</div>`;
+  tasks.forEach((t,i)=>{
+    const done=!!dd[i];
+    h+=`<div class="task${done?' done':''}" onclick="toggleTask(${i})">
+      <div class="tbox">${done?'✓':''}</div>
+      <div class="ttxt">${esc(t)}</div>
+      <div class="tpts">+10 XP</div>
+    </div>`;
+  });
+  if(allDone)h+=`<div class="day-done">🎉 День ${curDay} завершён! Легенда, ${esc(curUser)}!</div>`;
+  document.getElementById('tasks-con').innerHTML=h;
+}
+
+async function toggleTask(idx){
+  if(curUser!==myNick){toast('⚠️ Только свои задачи!');return;}
+  if(!myNick){toast('⚠️ Сначала зарегистрируйся!');return;}
+  if(!netOk){toast('❌ Нет соединения');return;}
+  const p=parts[myUid];if(!p)return;
+
+  // Оптимистичное обновление для мгновенного отклика
+  const dd=JSON.parse(JSON.stringify(p.days[curDay]||{}));
+  let willComplete=false;
+  if(dd[idx]){dd[idx]=false;toast('↩️ Задача снята');}
+  else{dd[idx]=true;toast('✅ +10 XP!');let cnt=0;for(const k in dd){if(dd[k])cnt++;}if(cnt===5)willComplete=true;}
+  p.days[curDay]=dd;
+  p.points=Object.keys(p.days).reduce((sum,day)=>{const d=p.days[day]||{};let c=0;for(const k in d){if(d[k])c++;}return sum+c*10;},0);
+  refreshTasks();renderAll();
+  if(willComplete)setTimeout(()=>toast('🎉 ДЕНЬ '+curDay+' ЗАВЕРШЁН!'),1200);
+
+  try {
+    await queueSave(data => {
+      const dp = data.participants[myUid];
+      if (!dp) return;
+      const days = (typeof dp.days==='object') ? dp.days : {};
+      const ddNow = JSON.parse(JSON.stringify(days[curDay]||{}));
+      ddNow[idx] = dd[idx];
+      days[curDay] = ddNow;
+      let pts = 0;
+      Object.keys(days).forEach(day=>{const d=days[day]||{};let c=0;for(const k in d){if(d[k])c++;}pts+=c*10;});
+      dp.days = days;
+      dp.points = pts;
+    });
+  } catch(e) {
+    toast('❌ Ошибка сохранения');
+  }
+}
+
+function renderStat(){
+  const list=Object.values(parts).filter(p=>p&&p.nick)
+    .map(p=>{const s=pStats(p);return{nick:p.nick,tasks:s.tasks,pts:p.points||0,days:s.days};})
+    .sort((a,b)=>b.pts-a.pts);
+  const body=document.getElementById('tbl-body'),empty=document.getElementById('tbl-empty');
+  if(!list.length){body.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  const mx=list[0].pts||1;
+  body.innerHTML=list.map((p,i)=>{
+    const pct=Math.round((p.pts/Math.max(mx,1))*100);
+    const rc=i===0?'r1':i===1?'r2':i===2?'r3':'';
+    const med=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+    return `<tr><td><span class="rn ${rc}">${med||'#'+(i+1)}</span></td>
+      <td><b>${esc(p.nick)}${p.nick===myNick?' <span class="you">ВЫ</span>':''}</b></td>
+      <td>${p.tasks}</td>
+      <td><span style="color:var(--gold);font-family:'Orbitron',monospace;font-weight:700">${p.pts}</span></td>
+      <td>${p.days}/10</td>
+      <td><div class="pbar-wrap"><div class="pbar" style="width:${pct}%"></div></div></td></tr>`;
+  }).join('');
+}
+
+function renderLvl(){
+  const nick=document.getElementById('lvl-sel').value,p=nick?getP(nick):null;
+  const pts=p?(p.points||0):0,cur=getLevel(pts);
+  document.getElementById('lvl-con').innerHTML=LEVELS.map(lv=>{
+    const isCur=lv.id===cur.id,isUnlk=pts>=lv.min;
+    let fill=0;
+    if(isUnlk){const nxt=LEVELS.find(x=>x.id===lv.id+1);fill=nxt?Math.min(100,Math.round(((pts-lv.min)/(nxt.min-lv.min))*100)):100;}
+    const nxt2=LEVELS.find(x=>x.id===lv.id+1);
+    const ptsTxt=!isUnlk?'🔒 Нужно ещё '+(lv.min-pts)+' очков':(nxt2?'До следующего: '+(nxt2.min-pts)+' очков':'✨ Максимальный уровень!');
+    const badge=isCur?'<div class="utag">ТЕКУЩИЙ</div>':isUnlk?'<div class="utag" style="border-color:#4caf50;color:#4caf50;background:rgba(76,175,80,.1)">✓ ПОЛУЧЕН</div>':'';
+    return `<div class="lcard${isCur?' cur':''}${isUnlk?'':' locked-card'}">
+      <div class="lic">${lv.icon}</div>
+      <div class="linf">
+        <div class="lname">${lv.name}</div>
+        <div class="lrange">${lv.min} – ${lv.max===9999?'∞':lv.max} очков</div>
+        <div class="lbar-w"><div class="lbar ${lv.bar}" style="width:${fill}%"></div></div>
+        <div class="pneed">${ptsTxt}</div>
+      </div>${badge}</div>`;
+  }).join('');
+}
+
+function renderChat(){
+  const cont=document.getElementById('chat-msgs');
+  const msgs=(chats||[]).filter(m=>m&&m.nick&&m.text).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  if(!msgs.length){cont.innerHTML='<div class="empty"><div class="eic">💬</div>Пока тихо. Начни разговор!</div>';return;}
+  const atBottom=(cont.scrollHeight-cont.scrollTop-cont.clientHeight)<80;
+  cont.innerHTML=msgs.map(m=>{
+    const mine=m.nick===myNick;
+    return `<div class="cmsg${mine?' mine':''}">
+      <div class="cnick">${esc(m.nick)}</div>
+      <div>${esc(m.text)}</div>
+      <div class="ctime">${fmtTime(m.ts)}</div>
+    </div>`;
+  }).join('');
+  if(atBottom||curTab==='chat')cont.scrollTop=cont.scrollHeight;
+}
+
+async function sendMsg(){
+  if(!myNick){toast('⚠️ Сначала зарегистрируйся!');return;}
+  const inp=document.getElementById('chat-inp'),txt=inp.value.trim();
+  if(!txt)return;if(txt.length>300){toast('⚠️ Сообщение слишком длинное');return;}
+  if(!netOk){toast('❌ Нет соединения');return;}
+  inp.value='';
+  const msg = { nick:myNick, text:txt, ts:Date.now() };
+  chats.push(msg); // оптимистично
+  renderChat();
+  try {
+    await queueSave(data => {
+      data.chat.push(msg);
+      if (data.chat.length>200) data.chat = data.chat.slice(-200);
+    });
+  } catch(e) {
+    toast('❌ Не отправлено');
+  }
+}
+document.getElementById('chat-inp').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
+
+(()=>{
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let s=[];
+  function init(){cv.width=innerWidth;cv.height=innerHeight;s=[];for(let i=0;i<140;i++)s.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.2,speed:Math.random()*.3+.05,a:Math.random()*.5+.2,tw:Math.random()*Math.PI*2});}
+  function draw(){ctx.clearRect(0,0,cv.width,cv.height);const t=Date.now()/1000;s.forEach(p=>{const a=p.a*(.7+.3*Math.sin(t*p.speed*5+p.tw));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(144,202,249,${a})`;ctx.fill();p.y+=p.speed*.1;if(p.y>cv.height){p.y=0;p.x=Math.random()*cv.width;}});requestAnimationFrame(draw);}
+  window.addEventListener('resize',init);init();draw();
+})();
+
+initDB();
+</script>
+</body>
+</html>
